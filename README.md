@@ -1,8 +1,8 @@
 # NLP Text Processing Suite
 
-A practical Python library for common NLP tasks: text preprocessing, sentiment analysis, and named entity recognition. Pluggable backends (TextBlob / VADER / spaCy / Transformers), no forced API keys.
+A practical Python library for common NLP tasks: text preprocessing, sentiment analysis, and named entity recognition. Uses TextBlob, VADER (NLTK) and spaCy; no API keys required.
 
-> **Quick tip before installing:** `requirements.txt` includes `torch` and `transformers`, so a plain install may pull large wheels you don't need just to run the tests. The tests are smoke tests — `uv run --with pytest pytest tests/ -q` is enough. If you only have a CPU, install the CPU wheel first with `pip install torch --index-url https://download.pytorch.org/whl/cpu` and then the rest of the requirements. If you use the spaCy backend, remember to download its model separately (`python -m spacy download en_core_web_sm`).
+> If you use the NER module, download the spaCy model separately (`python -m spacy download en_core_web_sm`).
 
 ---
 
@@ -11,7 +11,7 @@ A practical Python library for common NLP tasks: text preprocessing, sentiment a
 | Module | What it does |
 |---|---|
 | `preprocessor.TextPreprocessor` | Cleaning, normalization, stopword removal, tokenization |
-| `sentiment.SentimentAnalyzer` | Sentiment via TextBlob, VADER, or transformer models |
+| `sentiment.SentimentAnalyzer` | Sentiment via TextBlob or VADER |
 | `ner.NERExtractor` | Named-entity extraction via spaCy (`en_core_web_sm` by default) |
 
 ---
@@ -20,7 +20,7 @@ A practical Python library for common NLP tasks: text preprocessing, sentiment a
 
 ```bash
 pip install -r requirements.txt
-python -m nltk.downloader stopwords vader_lexicon
+python -m nltk.downloader stopwords wordnet vader_lexicon
 python -m spacy download en_core_web_sm
 ```
 
@@ -46,7 +46,7 @@ tokens = p.remove_stopwords(tokens)    # ["hello", "world", "visit"]
 ```python
 from src.sentiment import SentimentAnalyzer
 
-analyzer = SentimentAnalyzer(method="textblob")   # or "vader" / "transformer"
+analyzer = SentimentAnalyzer(method="textblob")   # or "vader"
 result = analyzer.analyze("I love this product, it works perfectly!")
 # -> {"polarity": 0.6, "subjectivity": 0.4, "label": "positive"}
 ```
